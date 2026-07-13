@@ -9,45 +9,146 @@ import {
     Activity
 } from "lucide-react";
 
+import {
+    useEffect,
+    useState
+} from "react";
+
 import StatusCard from "../components/cards/StatusCard";
 
-const quickActions = [
-    {
-        icon: Server,
-        title: "Start Server",
-        action: () => window.spark?.startServer(),
-        color: "#10b981"
-    },
-    {
-        icon: Wifi,
-        title: "Restart Tunnel",
-        action: () => window.spark?.restartTunnel(),
-        color: "#3b82f6"
-    },
-    {
-        icon: Database,
-        title: "Backup Database",
-        action: () => window.spark?.backupDatabase(),
-        color: "#f59e0b"
-    },
-    {
-        icon: Shield,
-        title: "Security Scan",
-        action: () => alert("Coming Soon"),
-        color: "#ef4444"
-    }
-];
-
 const recentActivity = [
-    "Server started successfully",
-    "Cloudflare tunnel connected",
-    "Inventory synchronized",
-    "Backup completed",
-    "3 users logged in",
-    "Daily report generated"
+
+    "Control Center Started",
+
+    "Waiting for Spark Server...",
+
+    "Monitoring Cloudflare...",
+
+    "Monitoring Database..."
+
 ];
 
 export default function Dashboard(){
+
+    const [status,setStatus]=useState({
+
+        server:false,
+
+        tunnel:false,
+
+        database:false,
+
+        users:0
+
+    });
+
+    const [performance,setPerformance]=useState({
+
+        cpu:0,
+
+        memoryUsed:0,
+
+        memoryTotal:0,
+
+        uptime:0
+
+    });
+
+    async function refresh(){
+
+        try{
+
+            const s=await window.spark.getStatus();
+
+            setStatus(s);
+
+        }catch(err){
+
+            console.log(err);
+
+        }
+
+        try{
+
+            const p=await window.spark.getPerformance();
+
+            setPerformance(p);
+
+        }catch(err){
+
+            console.log(err);
+
+        }
+
+    }
+
+    useEffect(()=>{
+
+        refresh();
+
+        const timer=setInterval(
+
+            refresh,
+
+            5000
+
+        );
+
+        return()=>clearInterval(timer);
+
+    },[]);
+
+    const quickActions=[
+
+        {
+
+            icon:Server,
+
+            title:"Start Server",
+
+            action:()=>window.spark.startServer(),
+
+            color:"#10b981"
+
+        },
+
+        {
+
+            icon:Wifi,
+
+            title:"Restart Tunnel",
+
+            action:()=>window.spark.restartTunnel(),
+
+            color:"#3b82f6"
+
+        },
+
+        {
+
+            icon:Database,
+
+            title:"Backup Database",
+
+            action:()=>window.spark.backupDatabase(),
+
+            color:"#f59e0b"
+
+        },
+
+        {
+
+            icon:Shield,
+
+            title:"Security Scan",
+
+            action:()=>alert("Coming Soon"),
+
+            color:"#ef4444"
+
+        }
+
+    ];
 
     return(
 
@@ -57,15 +158,26 @@ export default function Dashboard(){
 
                 <div>
 
-                    <h2>Dashboard</h2>
+                    <h2>
 
-                    <p>Spark Bar Professional Control Center</p>
+                        Dashboard
+
+                    </h2>
+
+                    <p>
+
+                        Spark Bar Professional Control Center
+
+                    </p>
 
                 </div>
 
                 <button
+
                     className="primary-btn"
-                    onClick={()=>window.spark?.openSystem()}
+
+                    onClick={()=>window.spark.openSystem()}
+
                 >
 
                     <ArrowUpRight size={18}/>
@@ -78,13 +190,99 @@ export default function Dashboard(){
 
             <div className="cards-grid">
 
-                <StatusCard title="Server" value="ONLINE"/>
+                <StatusCard
 
-                <StatusCard title="Cloudflare" value="CONNECTED"/>
+                    title="Server"
 
-                <StatusCard title="Database" value="HEALTHY"/>
+                    value={
 
-                <StatusCard title="Employees" value="14"/>
+                        status.server
+
+                        ?"ONLINE"
+
+                        :"OFFLINE"
+
+                    }
+
+                    status={
+
+                        status.server
+
+                        ?"online"
+
+                        :"offline"
+
+                    }
+
+                    icon={<Server size={18}/>}
+
+                />                <StatusCard
+
+                    title="Cloudflare"
+
+                    value={
+
+                        status.tunnel
+
+                        ?"CONNECTED"
+
+                        :"OFFLINE"
+
+                    }
+
+                    status={
+
+                        status.tunnel
+
+                        ?"online"
+
+                        :"offline"
+
+                    }
+
+                    icon={<Wifi size={18}/>}
+
+                />
+
+                <StatusCard
+
+                    title="Database"
+
+                    value={
+
+                        status.database
+
+                        ?"HEALTHY"
+
+                        :"ERROR"
+
+                    }
+
+                    status={
+
+                        status.database
+
+                        ?"online"
+
+                        :"offline"
+
+                    }
+
+                    icon={<Database size={18}/>}
+
+                />
+
+                <StatusCard
+
+                    title="Employees"
+
+                    value={status.users}
+
+                    status="online"
+
+                    icon={<Users size={18}/>}
+
+                />
 
             </div>
 
@@ -92,7 +290,11 @@ export default function Dashboard(){
 
                 <div className="dashboard-panel">
 
-                    <h3>Quick Actions</h3>
+                    <h3>
+
+                        Quick Actions
+
+                    </h3>
 
                     <div className="quick-grid">
 
@@ -142,7 +344,11 @@ export default function Dashboard(){
 
                 <div className="dashboard-panel">
 
-                    <h3>System Health</h3>
+                    <h3>
+
+                        System Health
+
+                    </h3>
 
                     <div className="health-list">
 
@@ -150,9 +356,25 @@ export default function Dashboard(){
 
                             <Server/>
 
-                            <span>Server Running</span>
+                            <span>
 
-                            <strong>100%</strong>
+                                Server
+
+                            </span>
+
+                            <strong>
+
+                                {
+
+                                    status.server
+
+                                    ?"ONLINE"
+
+                                    :"OFFLINE"
+
+                                }
+
+                            </strong>
 
                         </div>
 
@@ -160,9 +382,25 @@ export default function Dashboard(){
 
                             <Wifi/>
 
-                            <span>Cloudflare</span>
+                            <span>
 
-                            <strong>Connected</strong>
+                                Tunnel
+
+                            </span>
+
+                            <strong>
+
+                                {
+
+                                    status.tunnel
+
+                                    ?"CONNECTED"
+
+                                    :"DOWN"
+
+                                }
+
+                            </strong>
 
                         </div>
 
@@ -170,9 +408,25 @@ export default function Dashboard(){
 
                             <Database/>
 
-                            <span>Database</span>
+                            <span>
 
-                            <strong>Healthy</strong>
+                                Database
+
+                            </span>
+
+                            <strong>
+
+                                {
+
+                                    status.database
+
+                                    ?"HEALTHY"
+
+                                    :"ERROR"
+
+                                }
+
+                            </strong>
 
                         </div>
 
@@ -180,9 +434,21 @@ export default function Dashboard(){
 
                             <HardDrive/>
 
-                            <span>Disk Usage</span>
+                            <span>
 
-                            <strong>42%</strong>
+                                RAM Usage
+
+                            </span>
+
+                            <strong>
+
+                                {
+
+                                    performance.memoryUsed
+
+                                } MB
+
+                            </strong>
 
                         </div>
 
@@ -190,35 +456,45 @@ export default function Dashboard(){
 
                 </div>
 
-            </div>
-
-            <div className="dashboard-grid">
+            </div>            <div className="dashboard-grid">
 
                 <div className="dashboard-panel large-panel">
 
-                    <h3>Live Activity</h3>
+                    <h3>
+
+                        Live Activity
+
+                    </h3>
 
                     <div className="activity-list">
 
                         {
 
-                            recentActivity.map((item,index)=>(
+                            recentActivity.map(
 
-                                <div
+                                (item,index)=>(
 
-                                    key={index}
+                                    <div
 
-                                    className="activity-row"
+                                        key={index}
 
-                                >
+                                        className="activity-row"
 
-                                    <Activity size={18}/>
+                                    >
 
-                                    <span>{item}</span>
+                                        <Activity size={18}/>
 
-                                </div>
+                                        <span>
 
-                            ))
+                                            {item}
+
+                                        </span>
+
+                                    </div>
+
+                                )
+
+                            )
 
                         }
 
@@ -228,15 +504,63 @@ export default function Dashboard(){
 
                 <div className="dashboard-panel">
 
-                    <h3>Active Users</h3>
+                    <h3>
+
+                        Performance
+
+                    </h3>
 
                     <div className="user-box">
 
                         <Users size={60}/>
 
-                        <h1>14</h1>
+                        <h1>
 
-                        <p>Users currently registered</p>
+                            {status.users}
+
+                        </h1>
+
+                        <p>
+
+                            Active Users
+
+                        </p>
+
+                        <br/>
+
+                        <p>
+
+                            CPU : {
+
+                                performance.cpu
+
+                            }
+
+                        </p>
+
+                        <p>
+
+                            RAM : {
+
+                                performance.memoryUsed
+
+                            } / {
+
+                                performance.memoryTotal
+
+                            } MB
+
+                        </p>
+
+                        <p>
+
+                            Uptime : {
+
+                                performance.uptime
+
+                            } min
+
+                        </p>
 
                     </div>
 

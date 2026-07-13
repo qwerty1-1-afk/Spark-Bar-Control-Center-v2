@@ -1,14 +1,56 @@
 import {
+
     Bell,
+
     Search,
+
     Wifi,
+
     Server,
+
     Database
+
 } from "lucide-react";
 
-export default function Topbar() {
+import {
 
-    return (
+    useEffect,
+
+    useState
+
+} from "react";
+
+export default function Topbar(){
+
+    const [status,setStatus]=useState({
+
+        server:false,
+
+        tunnel:false,
+
+        database:false
+
+    });
+
+    useEffect(()=>{
+
+        async function load(){
+
+            const s=await window.spark.getStatus();
+
+            setStatus(s);
+
+        }
+
+        load();
+
+        const timer=setInterval(load,5000);
+
+        return()=>clearInterval(timer);
+
+    },[]);
+
+    return(
 
         <header className="topbar">
 
@@ -27,8 +69,9 @@ export default function Topbar() {
                 <Search size={18}/>
 
                 <input
-                    type="text"
+
                     placeholder="Search anything..."
+
                 />
 
             </div>
@@ -39,7 +82,15 @@ export default function Topbar() {
 
                     <Server size={16}/>
 
-                    Server
+                    {
+
+                        status.server
+
+                        ?"ONLINE"
+
+                        :"OFFLINE"
+
+                    }
 
                 </div>
 
@@ -47,7 +98,15 @@ export default function Topbar() {
 
                     <Wifi size={16}/>
 
-                    Tunnel
+                    {
+
+                        status.tunnel
+
+                        ?"CONNECTED"
+
+                        :"DOWN"
+
+                    }
 
                 </div>
 
@@ -55,11 +114,23 @@ export default function Topbar() {
 
                     <Database size={16}/>
 
-                    Database
+                    {
+
+                        status.database
+
+                        ?"HEALTHY"
+
+                        :"ERROR"
+
+                    }
 
                 </div>
 
-                <button className="notification-btn">
+                <button
+
+                    className="notification-btn"
+
+                >
 
                     <Bell size={20}/>
 
