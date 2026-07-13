@@ -1,3 +1,4 @@
+import { NavLink } from "react-router-dom";
 import {
     LayoutDashboard,
     Users,
@@ -12,52 +13,51 @@ import {
 } from "lucide-react";
 
 const menu = [
-
     {
         icon: LayoutDashboard,
-        title: "Dashboard"
+        title: "Dashboard",
+        path: "/"
     },
-
     {
         icon: Package,
-        title: "Inventory"
+        title: "Inventory",
+        path: "/inventory"
     },
-
     {
         icon: Users,
-        title: "Users"
+        title: "Users",
+        path: "/users"
     },
-
     {
         icon: BarChart3,
-        title: "Reports"
+        title: "Reports",
+        path: "/reports"
     },
-
     {
         icon: Database,
-        title: "Backups"
+        title: "Backups",
+        path: "/backups"
     },
-
     {
         icon: Globe,
-        title: "Cloudflare"
+        title: "Cloudflare",
+        path: "/cloudflare"
     },
-
     {
         icon: Bot,
-        title: "AI Center"
+        title: "AI Center",
+        path: "/ai"
     },
-
     {
         icon: Shield,
-        title: "Security"
+        title: "Security",
+        path: "/security"
     },
-
     {
         icon: Settings,
-        title: "Settings"
+        title: "Settings",
+        path: "/settings"
     }
-
 ];
 
 export default function Sidebar() {
@@ -75,53 +75,45 @@ export default function Sidebar() {
                 />
 
                 <div>
-
                     <h2>Spark Bar</h2>
-
                     <p>Control Center</p>
-
                 </div>
 
             </div>
 
             <nav>
 
-                {
+                {menu.map(item => {
 
-                    menu.map(item => {
+                    const Icon = item.icon;
 
-                        const Icon = item.icon;
+                    return (
 
-                        return (
+                        <NavLink
+                            key={item.title}
+                            to={item.path}
+                            className={({ isActive }) =>
+                                isActive
+                                    ? "nav-button active"
+                                    : "nav-button"
+                            }
+                        >
 
-                            <button
-                                key={item.title}
-                                className="nav-button"
-                            >
+                            <Icon size={20} />
 
-                                <Icon
-                                    size={20}
-                                />
+                            <span>{item.title}</span>
 
-                                <span>
+                        </NavLink>
 
-                                    {item.title}
+                    );
 
-                                </span>
-
-                            </button>
-
-                        );
-
-                    })
-
-                }
+                })}
 
             </nav>
 
             <button className="logout">
 
-                <LogOut size={20}/>
+                <LogOut size={20} />
 
                 Exit
 

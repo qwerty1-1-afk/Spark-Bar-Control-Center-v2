@@ -642,3 +642,129 @@ nav{
     color:#9aa8bf;
 
 }
+/* ===========================
+   INVENTORY
+=========================== */
+
+.inventory-table{
+
+    width:100%;
+    border-collapse:collapse;
+
+}
+
+.inventory-table th{
+
+    text-align:left;
+    padding:16px;
+    color:#9aa8bf;
+    border-bottom:1px solid var(--border);
+
+}
+
+.inventory-table td{
+
+    padding:16px;
+    border-bottom:1px solid #2a3344;
+
+}
+
+.stock-good{
+
+    background:#1f5134;
+    color:#8effaa;
+    padding:6px 12px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:600;
+
+}
+
+.stock-low{
+
+    background:#5b4311;
+    color:#ffd86b;
+    padding:6px 12px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:600;
+
+}
+
+.stock-out{
+
+    background:#5d2025;
+    color:#ff9c9c;
+    padding:6px 12px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:600;
+
+}
+
+.inventory-toolbar{
+
+    display:flex;
+    gap:16px;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:24px;
+
+}
+
+.inventory-search{
+
+    flex:1;
+    max-width:350px;
+    padding:12px 16px;
+    background:#202938;
+    border:1px solid var(--border);
+    border-radius:12px;
+    color:white;
+    outline:none;
+
+}
+
+.inventory-select{
+
+    padding:12px 16px;
+    background:#202938;
+    color:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+
+}
+
+.inventory-actions{
+
+    display:flex;
+    gap:10px;
+
+}
+
+.table-action{
+
+    width:36px;
+    height:36px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+}
+
+.edit-action{
+
+    background:#2a5bd7;
+    color:white;
+
+}
+
+.delete-action{
+
+    background:#cf202f;
+    color:white;
+
+}
