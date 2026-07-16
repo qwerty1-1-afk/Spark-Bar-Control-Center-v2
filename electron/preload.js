@@ -30,9 +30,12 @@ contextBridge.exposeInMainWorld("spark", {
 
     getReports:()=>ipcRenderer.invoke("reports:get"),
 
-    getNotifications:()=>ipcRenderer.invoke("notifications:get")
+    getNotifications:()=>ipcRenderer.invoke("notifications:get"),
+
+    getSettings:()=>ipcRenderer.invoke("settings:get")
 
 });
+
 
 
 

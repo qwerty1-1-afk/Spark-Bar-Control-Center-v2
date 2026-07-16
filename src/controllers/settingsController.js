@@ -1,23 +1,19 @@
-import {
+﻿import {
 
-    getSettings,
-
-    saveSetting
+    getSettings
 
 } from "../services/settingsService";
 
-export async function loadSettings(setSettings) {
+export async function loadSettings(setSettings){
 
-    const settings = await getSettings();
+    const settings=await getSettings();
 
     setSettings(settings);
 
 }
 
-export async function updateSetting(updateStoreSetting, key, value) {
+export async function updateSetting(){
 
-    await saveSetting(key, value);
-
-    updateStoreSetting(key, value);
+    return false;
 
 }

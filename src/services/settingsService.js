@@ -1,43 +1,17 @@
-let settings = [
+﻿export async function getSettings(){
 
-    {
-        key: "theme",
-        label: "Theme",
-        value: "Dark"
-    },
+    const response=await window.spark.getSettings();
 
-    {
-        key: "autoBackup",
-        label: "Automatic Backup",
-        value: "Enabled"
-    },
+    return response.settings ??
 
-    {
-        key: "notifications",
-        label: "Notifications",
-        value: "Enabled"
-    },
+           response.data ??
 
-    {
-        key: "currency",
-        label: "Currency",
-        value: "USD"
-    }
-
-];
-
-export async function getSettings() {
-
-    return [...settings];
+           [];
 
 }
 
-export async function saveSetting(key, value) {
+export async function saveSetting(){
 
-    settings = settings.map(setting =>
-        setting.key === key
-            ? { ...setting, value }
-            : setting
-    );
+    return false;
 
 }

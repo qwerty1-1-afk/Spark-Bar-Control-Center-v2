@@ -1,19 +1,39 @@
-import { create } from "zustand";
+﻿import { create } from "zustand";
 
-export const useSettingsStore = create((set) => ({
+export const useSettingsStore=create(set=>({
 
-    settings: [],
+    settings:[],
 
-    setSettings: (settings) =>
-        set({ settings }),
+    loading:false,
 
-    updateSetting: (key, value) =>
-        set((state) => ({
-            settings: state.settings.map(setting =>
-                setting.key === key
-                    ? { ...setting, value }
-                    : setting
-            )
-        }))
+    lastUpdated:null,
+
+    setSettings:settings=>
+
+        set({
+
+            settings,
+
+            lastUpdated:new Date()
+
+        }),
+
+    refresh:settings=>
+
+        set({
+
+            settings,
+
+            lastUpdated:new Date()
+
+        }),
+
+    setLoading:loading=>
+
+        set({
+
+            loading
+
+        })
 
 }));

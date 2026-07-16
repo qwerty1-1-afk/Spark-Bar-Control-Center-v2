@@ -1,25 +1,36 @@
-import { useEffect } from "react";
+﻿import { useEffect } from "react";
 
 import SettingsStats from "../components/cards/SettingsStats";
 import SettingsOverview from "../components/dashboard/SettingsOverview";
 
 import { useSettingsStore } from "../store/settingsStore";
-
 import { loadSettings } from "../controllers/settingsController";
 
-export default function Settings() {
+export default function Settings(){
 
-    const settings = useSettingsStore(state => state.settings);
+    const settings=useSettingsStore(
 
-    const setSettings = useSettingsStore(state => state.setSettings);
+        state=>state.settings
 
-    useEffect(() => {
+    );
 
-        loadSettings(setSettings);
+    const setSettings=useSettingsStore(
 
-    }, [setSettings]);
+        state=>state.setSettings
 
-    return (
+    );
+
+    useEffect(()=>{
+
+        loadSettings(
+
+            setSettings
+
+        );
+
+    },[setSettings]);
+
+    return(
 
         <>
 
@@ -27,21 +38,21 @@ export default function Settings() {
 
                 <h2>
 
-                    Settings
+                    System Settings
 
                 </h2>
 
                 <p>
 
-                    Configure application preferences.
+                    Live configuration from Spark Bar System
 
                 </p>
 
             </div>
 
-            <SettingsStats settings={settings} />
+            <SettingsStats settings={settings}/>
 
-            <SettingsOverview settings={settings} />
+            <SettingsOverview settings={settings}/>
 
         </>
 
