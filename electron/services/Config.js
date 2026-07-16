@@ -1,4 +1,4 @@
-module.exports = {
+﻿module.exports = {
 
     projectPath: "C:\\spark-bar-system",
 
@@ -18,9 +18,9 @@ module.exports = {
 
     autoRestartServer: true,
 
-    autoStartTunnel: false,
+    autoStartTunnel: true,
 
-    monitorInterval: 5000,
+    monitorInterval: 3000,
 
     healthTimeout: 120000,
 

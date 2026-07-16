@@ -1,38 +1,37 @@
-const { spawn } = require("child_process");
+﻿const { spawn } = require("child_process");
+const Config=require("./Config");
 
-const Config = require("./Config");
+let processRef=null;
 
-let tunnelProcess = null;
+async function getStatus(){
 
-async function getStatus() {
+    return{
 
-    return {
+        running:processRef!==null,
 
-        running: tunnelProcess !== null,
+        managed:processRef!==null,
 
-        managed: tunnelProcess !== null,
-
-        pid: tunnelProcess?.pid ?? null
+        pid:processRef?.pid??null
 
     };
 
 }
 
-async function startTunnel() {
+async function startTunnel(){
 
-    if (tunnelProcess) {
+    if(processRef){
 
-        return {
+        return{
 
-            success: true,
+            success:true,
 
-            alreadyRunning: true
+            alreadyRunning:true
 
         };
 
     }
 
-    tunnelProcess = spawn(
+    processRef=spawn(
 
         Config.tunnelExecutable,
 
@@ -48,79 +47,47 @@ async function startTunnel() {
 
         {
 
-            shell: true,
+            shell:true,
 
-            windowsHide: false
-
-        }
-
-    );
-
-    tunnelProcess.stdout.on(
-
-        "data",
-
-        data => console.log("[Tunnel]", data.toString())
-
-    );
-
-    tunnelProcess.stderr.on(
-
-        "data",
-
-        data => console.error("[Tunnel]", data.toString())
-
-    );
-
-    tunnelProcess.once(
-
-        "exit",
-
-        () => {
-
-            tunnelProcess = null;
+            windowsHide:true
 
         }
 
     );
 
-    return {
+    processRef.once("exit",()=>{
 
-        success: true,
+        processRef=null;
 
-        managed: true
+    });
+
+    return{
+
+        success:true
 
     };
 
 }
 
-async function stopTunnel() {
+async function stopTunnel(){
 
-    if (!tunnelProcess) {
+    if(processRef){
 
-        return {
+        processRef.kill();
 
-            success: false,
-
-            message: "Tunnel is not running."
-
-        };
+        processRef=null;
 
     }
 
-    tunnelProcess.kill("SIGTERM");
+    return{
 
-    tunnelProcess = null;
-
-    return {
-
-        success: true
+        success:true
 
     };
 
 }
 
-async function restartTunnel() {
+async function restartTunnel(){
 
     await stopTunnel();
 
@@ -128,7 +95,7 @@ async function restartTunnel() {
 
 }
 
-module.exports = {
+module.exports={
 
     getStatus,
 

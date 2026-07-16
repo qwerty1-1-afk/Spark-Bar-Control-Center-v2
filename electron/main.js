@@ -1,7 +1,23 @@
-﻿const { app, BrowserWindow, dialog } = require("electron");
-const path = require("path");
+﻿const {
 
-const BootService = require("./services/BootService");
+    app,
+
+    BrowserWindow,
+
+    dialog,
+
+    Tray,
+
+    Menu,
+
+    nativeImage
+
+}=require("electron");
+
+const path=require("path");
+
+const BootService=require("./services/BootService");
+const WindowState=require("./services/WindowState");
 
 require("./ipc/server");
 require("./ipc/system");
@@ -12,69 +28,216 @@ require("./ipc/performance");
 require("./ipc/dashboard");
 require("./ipc/products");
 require("./ipc/users");
+require("./ipc/reports");
+require("./ipc/notifications");
+require("./ipc/settings");
 
 let win;
+let tray;
 
-function createWindow() {
+const gotLock=app.requestSingleInstanceLock();
 
-    win = new BrowserWindow({
+if(!gotLock){
 
-        width: 1700,
-        height: 950,
+    app.quit();
 
-        minWidth: 1200,
-        minHeight: 800,
+}
 
-        resizable: true,
-        maximizable: true,
-        minimizable: true,
-        fullscreenable: true,
+function createTray(){
 
-        autoHideMenuBar: true,
+    if(tray)return;
 
-        title: "Spark Bar Control Center",
+    tray=new Tray(
 
-        show: false,
+        nativeImage.createEmpty()
 
-        webPreferences: {
+    );
 
-            preload: path.join(__dirname, "preload.js"),
+    tray.setToolTip(
 
-            contextIsolation: true,
+        "Spark Bar Control Center"
 
-            nodeIntegration: false
+    );
+
+    tray.setContextMenu(
+
+        Menu.buildFromTemplate([
+
+            {
+
+                label:"Open",
+
+                click(){
+
+                    if(win){
+
+                        win.show();
+
+                        win.focus();
+
+                    }
+
+                }
+
+            },
+
+            {
+
+                type:"separator"
+
+            },
+
+            {
+
+                label:"Exit",
+
+                click(){
+
+                    app.isQuitting=true;
+
+                    app.quit();
+
+                }
+
+            }
+
+        ])
+
+    );
+
+    tray.on("double-click",()=>{
+
+        if(win){
+
+            win.show();
+
+            win.focus();
 
         }
 
     });
 
-    win.loadURL("http://localhost:5173");
+}
 
-    win.once("ready-to-show", () => {
+function createWindow(){
 
-        win.show();
+    const state=WindowState.load();
+
+    win=new BrowserWindow({
+
+        x:state.x,
+
+        y:state.y,
+
+        width:state.width,
+
+        height:state.height,
+
+        minWidth:1200,
+
+        minHeight:800,
+
+        resizable:true,
+
+        maximizable:true,
+
+        minimizable:true,
+
+        fullscreenable:true,
+
+        autoHideMenuBar:true,
+
+        title:"Spark Bar Control Center",
+
+        show:false,
+
+        webPreferences:{
+
+            preload:path.join(
+
+                __dirname,
+
+                "preload.js"
+
+            ),
+
+            contextIsolation:true,
+
+            nodeIntegration:false
+
+        }
 
     });
 
+    win.loadURL(
+
+        "http://localhost:5173"
+
+    );
+
+    win.once(
+
+        "ready-to-show",
+
+        ()=>win.show()
+
+    );
+
+    win.on(
+
+        "resize",
+
+        ()=>WindowState.save(win)
+
+    );
+
+    win.on(
+
+        "move",
+
+        ()=>WindowState.save(win)
+
+    );
+
+    win.on(
+
+        "close",
+
+        event=>{
+
+            if(!app.isQuitting){
+
+                event.preventDefault();
+
+                win.hide();
+
+            }
+
+        }
+
+    );
+
 }
 
-async function startApplication() {
+async function startApplication(){
 
-    try {
+    try{
 
         await BootService.boot();
 
+        createTray();
+
         createWindow();
 
-    } catch (error) {
+    }
 
-        console.error(error);
+    catch(error){
 
         dialog.showErrorBox(
 
             "Spark Bar Control Center",
 
-            `Startup failed.\n\n${error.message || error}`
+            error.message||String(error)
 
         );
 
@@ -84,18 +247,46 @@ async function startApplication() {
 
 }
 
-app.whenReady().then(startApplication);
+app.whenReady().then(
 
-app.on("window-all-closed", () => {
+    startApplication
 
-    if (process.platform !== "darwin") {
+);
 
-        app.quit();
+app.on(
+
+    "second-instance",
+
+    ()=>{
+
+        if(win){
+
+            win.show();
+
+            win.focus();
+
+        }
 
     }
 
-});
+);
 
-require("./ipc/reports");
-require("./ipc/notifications");
-require("./ipc/settings");
+app.on(
+
+    "before-quit",
+
+    ()=>{
+
+        app.isQuitting=true;
+
+    }
+
+);
+
+app.on(
+
+    "window-all-closed",
+
+    ()=>{}
+
+);
