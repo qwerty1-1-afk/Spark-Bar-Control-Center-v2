@@ -14,6 +14,8 @@ contextBridge.exposeInMainWorld("spark", {
 
     backupDatabase:()=>ipcRenderer.invoke("backup:create"),
 
+    getBackups:()=>ipcRenderer.invoke("backups:get"),
+
     openSystem:()=>ipcRenderer.invoke("system:open"),
 
     getStatus:()=>ipcRenderer.invoke("system:status"),
@@ -32,9 +34,19 @@ contextBridge.exposeInMainWorld("spark", {
 
     getNotifications:()=>ipcRenderer.invoke("notifications:get"),
 
-    getSettings:()=>ipcRenderer.invoke("settings:get")
+    getSettings:()=>ipcRenderer.invoke("settings:get"),
+
+    getLogs:()=>ipcRenderer.invoke("logs:get"),
+
+    getConfiguration:()=>ipcRenderer.invoke("configuration:get"),
+
+    getDiagnostics:()=>ipcRenderer.invoke("diagnostics:get")
 
 });
+
+
+
+
 
 
 

@@ -37,8 +37,30 @@
     "concurrently": "^9.2.1",
     "cross-env": "^10.0.0",
     "electron": "^37.10.3",
-    "electron-builder": "^26.0.12",
+    "electron-builder": "^26.15.3",
     "vite": "^8.1.4",
     "wait-on": "^8.0.5"
+  },
+  "build": {
+    "appId": "com.sparkbar.controlcenter",
+    "productName": "Spark Bar Control Center",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": "false",
+      "allowToChangeInstallationDirectory": "true"
+    }
   }
 }

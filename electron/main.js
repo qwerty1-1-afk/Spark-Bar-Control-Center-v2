@@ -290,3 +290,8 @@ app.on(
     ()=>{}
 
 );
+require("./ipc/logs");
+require("./ipc/backups");
+require("./ipc/backups");
+require("./ipc/configuration");
+require("./ipc/diagnostics");
