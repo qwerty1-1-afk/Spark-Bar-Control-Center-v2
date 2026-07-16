@@ -1,20 +1,39 @@
-import { create } from "zustand";
+﻿import { create } from "zustand";
 
-export const useNotificationsStore = create((set) => ({
+export const useNotificationsStore=create(set=>({
 
-    notifications: [],
+    notifications:[],
 
-    setNotifications: (notifications) =>
-        set({ notifications }),
+    loading:false,
 
-    addNotification: (notification) =>
-        set((state) => ({
-            notifications: [...state.notifications, notification]
-        })),
+    lastUpdated:null,
 
-    removeNotification: (id) =>
-        set((state) => ({
-            notifications: state.notifications.filter(n => n.id !== id)
-        }))
+    setNotifications:notifications=>
+
+        set({
+
+            notifications,
+
+            lastUpdated:new Date()
+
+        }),
+
+    refresh:notifications=>
+
+        set({
+
+            notifications,
+
+            lastUpdated:new Date()
+
+        }),
+
+    setLoading:loading=>
+
+        set({
+
+            loading
+
+        })
 
 }));

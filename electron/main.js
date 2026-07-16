@@ -97,3 +97,4 @@ app.on("window-all-closed", () => {
 });
 
 require("./ipc/reports");
+require("./ipc/notifications");

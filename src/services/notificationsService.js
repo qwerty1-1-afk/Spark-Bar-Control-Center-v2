@@ -1,52 +1,23 @@
-let notifications = [
+﻿export async function getNotifications(){
 
-    {
-        id: 1,
-        title: "Low Stock",
-        message: "Ice Cubes are running low.",
-        type: "Warning"
-    },
+    const response=await window.spark.getNotifications();
 
-    {
-        id: 2,
-        title: "Backup Complete",
-        message: "Daily backup finished successfully.",
-        type: "Success"
-    },
+    return response.notifications ??
 
-    {
-        id: 3,
-        title: "Failed Login",
-        message: "Blocked login attempt detected.",
-        type: "Security"
-    }
+           response.data ??
 
-];
-
-export async function getNotifications() {
-
-    return [...notifications];
+           [];
 
 }
 
-export async function createNotification(notification) {
+export async function createNotification(){
 
-    const created = {
-
-        id: Date.now(),
-
-        ...notification
-
-    };
-
-    notifications.push(created);
-
-    return created;
+    return false;
 
 }
 
-export async function deleteNotification(id) {
+export async function deleteNotification(){
 
-    notifications = notifications.filter(item => item.id !== id);
+    return false;
 
 }

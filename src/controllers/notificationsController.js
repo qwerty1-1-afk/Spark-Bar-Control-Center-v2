@@ -1,33 +1,25 @@
-import {
+﻿import {
 
-    getNotifications,
-
-    createNotification,
-
-    deleteNotification
+    getNotifications
 
 } from "../services/notificationsService";
 
-export async function loadNotifications(setNotifications) {
+export async function loadNotifications(setNotifications){
 
-    const notifications = await getNotifications();
+    const notifications=await getNotifications();
 
     setNotifications(notifications);
 
 }
 
-export async function createNewNotification(addNotification, notification) {
+export async function createNewNotification(){
 
-    const created = await createNotification(notification);
-
-    addNotification(created);
+    return false;
 
 }
 
-export async function removeNotification(removeItem, notification) {
+export async function removeNotification(){
 
-    await deleteNotification(notification.id);
-
-    removeItem(notification.id);
+    return false;
 
 }
