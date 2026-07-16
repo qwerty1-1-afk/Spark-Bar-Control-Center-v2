@@ -1,49 +1,31 @@
-import {
+﻿import {
 
-    getReports,
-
-    createReport,
-
-    updateReport,
-
-    deleteReport
+    getReports
 
 } from "../services/reportsService";
 
-export async function loadReports(setReports) {
+export async function loadReports(setReports){
 
-    const reports = await getReports();
+    const reports=await getReports();
 
     setReports(reports);
 
 }
 
-export async function createNewReport(addReport, report) {
+export async function createNewReport(){
 
-    const created = await createReport(report);
-
-    addReport(created);
+    return false;
 
 }
 
-export async function editExistingReport(updateStoreReport, report, updates) {
+export async function editExistingReport(){
 
-    await updateReport(report.id, updates);
-
-    updateStoreReport({
-
-        ...report,
-
-        ...updates
-
-    });
+    return false;
 
 }
 
-export async function removeExistingReport(removeReport, report) {
+export async function removeExistingReport(){
 
-    await deleteReport(report.id);
-
-    removeReport(report.id);
+    return false;
 
 }

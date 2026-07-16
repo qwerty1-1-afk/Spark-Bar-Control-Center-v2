@@ -1,65 +1,29 @@
-let reports = [
+﻿export async function getReports(){
 
-    {
-        id: 1,
-        title: "Daily Sales",
-        type: "Sales",
-        date: "2026-07-13",
-        status: "Completed"
-    },
+    const response=await window.spark.getReports();
 
-    {
-        id: 2,
-        title: "Inventory Summary",
-        type: "Inventory",
-        date: "2026-07-13",
-        status: "Completed"
-    },
+    return response.reports ??
 
-    {
-        id: 3,
-        title: "Staff Activity",
-        type: "Staff",
-        date: "2026-07-12",
-        status: "Pending"
-    }
+           response.data ??
 
-];
-
-export async function getReports() {
-
-    return [...reports];
+           [];
 
 }
 
-export async function createReport(report) {
+export async function createReport(){
 
-    const created = {
-
-        id: Date.now(),
-
-        ...report
-
-    };
-
-    reports.push(created);
-
-    return created;
+    return false;
 
 }
 
-export async function updateReport(id, updates) {
+export async function updateReport(){
 
-    reports = reports.map((report) =>
-        report.id === id
-            ? { ...report, ...updates }
-            : report
-    );
+    return false;
 
 }
 
-export async function deleteReport(id) {
+export async function deleteReport(){
 
-    reports = reports.filter((report) => report.id !== id);
+    return false;
 
 }

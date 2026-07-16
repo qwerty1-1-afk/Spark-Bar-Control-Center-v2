@@ -1,27 +1,39 @@
-import { create } from "zustand";
+﻿import { create } from "zustand";
 
-export const useReportsStore = create((set) => ({
+export const useReportsStore=create(set=>({
 
-    reports: [],
+    reports:[],
 
-    setReports: (reports) =>
-        set({ reports }),
+    loading:false,
 
-    addReport: (report) =>
-        set((state) => ({
-            reports: [...state.reports, report]
-        })),
+    lastUpdated:null,
 
-    updateReport: (report) =>
-        set((state) => ({
-            reports: state.reports.map((r) =>
-                r.id === report.id ? report : r
-            )
-        })),
+    setReports:reports=>
 
-    removeReport: (id) =>
-        set((state) => ({
-            reports: state.reports.filter((r) => r.id !== id)
-        }))
+        set({
+
+            reports,
+
+            lastUpdated:new Date()
+
+        }),
+
+    refresh:reports=>
+
+        set({
+
+            reports,
+
+            lastUpdated:new Date()
+
+        }),
+
+    setLoading:loading=>
+
+        set({
+
+            loading
+
+        })
 
 }));

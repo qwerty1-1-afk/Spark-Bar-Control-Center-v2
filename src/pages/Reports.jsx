@@ -1,43 +1,60 @@
-import { useEffect } from "react";
+﻿import { useEffect } from "react";
 
 import ReportsStats from "../components/cards/ReportsStats";
 import ReportsTable from "../components/tables/ReportsTable";
 
-import { useReportsStore } from "../store/reportsStore";
 import { loadReports } from "../controllers/reportsController";
+import { useReportsStore } from "../store/reportsStore";
 
-export default function Reports() {
+export default function Reports(){
 
-    const reports = useReportsStore(state => state.reports);
-    const setReports = useReportsStore(state => state.setReports);
+    const reports=useReportsStore(
 
-    useEffect(() => {
+        state=>state.reports
 
-        loadReports(setReports);
+    );
 
-    }, [setReports]);
+    const setReports=useReportsStore(
 
-    return (
+        state=>state.setReports
+
+    );
+
+    useEffect(()=>{
+
+        loadReports(
+
+            setReports
+
+        );
+
+    },[setReports]);
+
+    return(
 
         <>
 
             <div className="page-title">
 
-                <h2>Reports</h2>
+                <h2>
+
+                    Reports Monitor
+
+                </h2>
 
                 <p>
 
-                    View generated reports and analytics.
+                    Live reports from Spark Bar System
 
                 </p>
 
             </div>
 
-            <ReportsStats reports={reports} />
+            <ReportsStats reports={reports}/>
 
             <div className="dashboard-panel">
 
-                <ReportsTable reports={reports} />
+                <ReportsTable reports={reports}/>
 
             </div>
 

@@ -26,7 +26,10 @@ contextBridge.exposeInMainWorld("spark", {
 
     getInventory:()=>ipcRenderer.invoke("inventory:get"),
 
-    getUsers:()=>ipcRenderer.invoke("users:get")
+    getUsers:()=>ipcRenderer.invoke("users:get"),
+
+    getReports:()=>ipcRenderer.invoke("reports:get")
 
 });
+
 
