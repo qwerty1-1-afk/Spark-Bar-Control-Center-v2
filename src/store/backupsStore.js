@@ -5,7 +5,9 @@ export const useBackupsStore = create((set) => ({
     backups: [],
 
     setBackups: (backups) =>
-        set({ backups }),
+        set({
+            backups
+        }),
 
     addBackup: (backup) =>
         set((state) => ({
@@ -14,7 +16,7 @@ export const useBackupsStore = create((set) => ({
 
     removeBackup: (id) =>
         set((state) => ({
-            backups: state.backups.filter((b) => b.id !== id)
+            backups: state.backups.filter((backup) => backup.id !== id)
         }))
 
-}));s
+}));

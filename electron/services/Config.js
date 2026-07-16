@@ -6,8 +6,24 @@ module.exports = {
 
     serverPort: 3000,
 
+    serverHealthEndpoint: "http://127.0.0.1:3000/api/system-health",
+
+    tunnelExecutable: "cloudflared",
+
     tunnelName: "sparkbar-system",
 
-    backupFolder: "C:\\Spark-Bar-Backups"
+    backupFolder: "C:\\Spark-Bar-Backups",
+
+    autoStartServer: true,
+
+    autoRestartServer: true,
+
+    autoStartTunnel: false,
+
+    monitorInterval: 5000,
+
+    healthTimeout: 120000,
+
+    healthInterval: 2000
 
 };

@@ -1,29 +1,33 @@
-const os=require("os");
+const os = require("os");
 
-function getPerformance(){
+function getPerformance() {
 
-const total=Math.round(os.totalmem()/1024/1024);
+    const total = Math.round(
+        os.totalmem() / 1024 / 1024
+    );
 
-const free=Math.round(os.freemem()/1024/1024);
+    const free = Math.round(
+        os.freemem() / 1024 / 1024
+    );
 
-return{
+    return {
 
-cpu:os.loadavg()[0],
+        cpu: Number(os.loadavg()[0].toFixed(2)),
 
-memoryTotal:total,
+        memoryTotal: total,
 
-memoryUsed:total-free,
+        memoryUsed: total - free,
 
-memoryFree:free,
+        memoryFree: free,
 
-uptime:Math.round(os.uptime()/60)
+        uptime: Math.round(os.uptime() / 60)
 
-};
+    };
 
 }
 
-module.exports={
+module.exports = {
 
-getPerformance
+    getPerformance
 
 };

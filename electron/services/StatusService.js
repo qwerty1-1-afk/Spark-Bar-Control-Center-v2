@@ -1,29 +1,60 @@
-const Config=require("./Config");
-const ProcessManager=require("./ProcessManager");
+const ServerService = require("./ServerService");
+const CloudflareService = require("./CloudflareService");
 
-async function getStatus(){
+async function getStatus() {
 
-    const server=await ProcessManager.isPortOpen(
-        Config.serverPort
-    );
+    const server = await ServerService.getStatus();
 
-    return{
+    const tunnel = await CloudflareService.getStatus();
 
-        server,
+    let database = false;
 
-        tunnel:true,
+    try {
 
-        database:true,
+        const response = await fetch(
+            "http://127.0.0.1:3000/api/system-health",
+            {
+                cache: "no-store"
+            }
+        );
 
-        users:14,
+        if (response.ok) {
 
-        updated:new Date().toLocaleTimeString()
+            const json = await response.json();
+
+            database = json.success === true;
+
+        }
+
+    } catch {
+
+        database = false;
+
+    }
+
+    return {
+
+        server: server.running,
+
+        state: server.state,
+
+        managed: server.managed,
+
+        pid: server.pid,
+
+        tunnel: tunnel.running,
+
+        database,
+
+        users: 0,
+
+        updated: new Date().toISOString()
 
     };
 
 }
 
-module.exports={
+module.exports = {
 
     getStatus
 

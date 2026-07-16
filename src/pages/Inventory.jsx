@@ -1,103 +1,52 @@
-import { useEffect, useMemo, useState } from "react";
+﻿import { useEffect,useMemo,useState } from "react";
 
 import InventoryTable from "../components/tables/InventoryTable";
 import InventoryToolbar from "../components/ui/InventoryToolbar";
 import InventoryStats from "../components/cards/InventoryStats";
-import InventoryDialog from "../components/dialogs/InventoryDialog";
 
-import {
-    loadInventory,
-    createInventoryItem,
-    editInventoryItem
-} from "../controllers/inventoryController";
-
+import { loadInventory } from "../controllers/inventoryController";
 import { useInventoryStore } from "../store/inventoryStore";
 
-export default function Inventory() {
+export default function Inventory(){
 
-    const items = useInventoryStore(state => state.items);
-    const setItems = useInventoryStore(state => state.setItems);
-    const addItem = useInventoryStore(state => state.addItem);
-    const updateItem = useInventoryStore(state => state.updateItem);
+    const items=useInventoryStore(state=>state.items);
+    const setItems=useInventoryStore(state=>state.setItems);
 
-    const [categories, setCategories] = useState([]);
-    const [search, setSearch] = useState("");
-    const [category, setCategory] = useState("All");
+    const [categories,setCategories]=useState([]);
+    const [search,setSearch]=useState("");
+    const [category,setCategory]=useState("All");
 
-    const [dialogOpen, setDialogOpen] = useState(false);
-    const [selectedItem, setSelectedItem] = useState(null);
-
-    useEffect(() => {
+    useEffect(()=>{
 
         loadInventory(
+
             setItems,
+
             setCategories
+
         );
 
-    }, [setItems]);
+    },[setItems]);
 
-    const filtered = useMemo(() => {
+    const filtered=useMemo(()=>{
 
-        return items.filter(item => {
+        return items.filter(item=>{
 
-            const searchMatch =
-                item.name.toLowerCase().includes(search.toLowerCase()) ||
-                item.category.toLowerCase().includes(search.toLowerCase());
+            const text=(item.name||"").toLowerCase();
 
-            const categoryMatch =
-                category === "All" ||
-                item.category === category;
+            const searchMatch=text.includes(
 
-            return searchMatch && categoryMatch;
+                search.toLowerCase()
+
+            );
+
+            return searchMatch;
 
         });
 
-    }, [items, search, category]);
+    },[items,search]);
 
-    function handleAdd() {
-
-        setSelectedItem(null);
-        setDialogOpen(true);
-
-    }
-
-    function handleEdit(item) {
-
-        setSelectedItem(item);
-        setDialogOpen(true);
-
-    }
-
-    function handleDelete(item) {
-
-        console.log("Delete", item);
-
-    }
-
-    async function handleSave(item) {
-
-        if (selectedItem) {
-
-            await editInventoryItem(
-                updateItem,
-                selectedItem,
-                item
-            );
-
-        } else {
-
-            await createInventoryItem(
-                addItem,
-                item
-            );
-
-        }
-
-        setDialogOpen(false);
-
-    }
-
-    return (
+    return(
 
         <>
 
@@ -105,11 +54,11 @@ export default function Inventory() {
 
                 <div>
 
-                    <h2>Inventory Manager</h2>
+                    <h2>Inventory Monitor</h2>
 
                     <p>
 
-                        Manage inventory and monitor stock.
+                        Live inventory from Spark Bar System
 
                     </p>
 
@@ -117,33 +66,37 @@ export default function Inventory() {
 
             </div>
 
-            <InventoryStats items={filtered} />
+            <InventoryStats items={filtered}/>
 
             <div className="dashboard-panel">
 
                 <InventoryToolbar
+
                     search={search}
+
                     onSearchChange={setSearch}
+
                     category={category}
+
                     onCategoryChange={setCategory}
+
                     categories={categories}
-                    onAdd={handleAdd}
+
+                    onAdd={()=>{}}
+
                 />
 
                 <InventoryTable
+
                     items={filtered}
-                    onEdit={handleEdit}
-                    onDelete={handleDelete}
+
+                    onEdit={()=>{}}
+
+                    onDelete={()=>{}}
+
                 />
 
             </div>
-
-            <InventoryDialog
-                open={dialogOpen}
-                item={selectedItem}
-                onSave={handleSave}
-                onClose={() => setDialogOpen(false)}
-            />
 
         </>
 

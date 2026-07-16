@@ -1,27 +1,35 @@
-import { create } from "zustand";
+﻿import { create } from "zustand";
 
-export const useInventoryStore = create((set) => ({
+export const useInventoryStore=create(set=>({
 
-    items: [],
+    items:[],
 
-    setItems: (items) =>
-        set({ items }),
+    lastUpdated:null,
 
-    addItem: (item) =>
-        set(state => ({
-            items: [...state.items, item]
-        })),
+    loading:false,
 
-    updateItem: (item) =>
-        set(state => ({
-            items: state.items.map(i =>
-                i.id === item.id ? item : i
-            )
-        })),
+    setLoading:loading=>
 
-    removeItem: (id) =>
-        set(state => ({
-            items: state.items.filter(i => i.id !== id)
-        }))
+        set({loading}),
+
+    setItems:items=>
+
+        set({
+
+            items,
+
+            lastUpdated:new Date()
+
+        }),
+
+    refresh:items=>
+
+        set({
+
+            items,
+
+            lastUpdated:new Date()
+
+        })
 
 }));

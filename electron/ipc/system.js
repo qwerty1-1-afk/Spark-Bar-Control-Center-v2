@@ -1,72 +1,33 @@
 const { ipcMain, shell } = require("electron");
-const http = require("http");
 
-const ProcessManager = require("../services/ProcessManager");
-const Config = require("../services/Config");
+const StatusService = require("../services/StatusService");
 
-function localServerAvailable() {
+ipcMain.handle(
 
-    return new Promise(resolve => {
+    "system:status",
 
-        const req = http.get(
-            `http://127.0.0.1:${Config.serverPort}`,
-            res => {
-                resolve(res.statusCode === 200);
-            }
-        );
+    async () => {
 
-        req.on("error", () => resolve(false));
-
-        req.setTimeout(1200, () => {
-
-            req.destroy();
-
-            resolve(false);
-
-        });
-
-    });
-
-}
-
-ipcMain.handle("system:open", async () => {
-
-    const local = await localServerAvailable();
-
-    if (local) {
-
-        await shell.openExternal(
-            `http://127.0.0.1:${Config.serverPort}`
-        );
-
-    } else {
-
-        await shell.openExternal(
-            "https://sparkbarandlounge.bar"
-        );
+        return await StatusService.getStatus();
 
     }
 
-    return true;
+);
 
-});
+ipcMain.handle(
 
-ipcMain.handle("system:status", async () => {
+    "system:open",
 
-    const running = await ProcessManager.isPortOpen(
-        Config.serverPort
-    );
+    async () => {
 
-    return {
+        await shell.openExternal(
 
-        server: running,
+            "http://127.0.0.1:3000"
 
-        tunnel: true,
+        );
 
-        database: true,
+        return true;
 
-        users: 14
+    }
 
-    };
-
-});
+);

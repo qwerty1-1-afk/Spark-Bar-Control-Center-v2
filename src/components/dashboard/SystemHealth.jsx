@@ -1,64 +1,129 @@
-import{
-Server,
-Wifi,
-Database,
-HardDrive
-}from"lucide-react";
+import {
+    Server,
+    HardDrive,
+    CircleCheck,
+    CircleX,
+    LoaderCircle,
+    Clock3
+} from "lucide-react";
 
-export default function SystemHealth({status,performance}){
+export default function SystemHealth({ status, performance }) {
 
-return(
+    const serverState = status.state || (status.server ? "RUNNING" : "STOPPED");
 
-<div className="dashboard-panel">
+    const serverText =
+        serverState === "RUNNING"
+            ? "ONLINE"
+            : serverState === "STARTING"
+            ? "STARTING"
+            : serverState === "STOPPING"
+            ? "STOPPING"
+            : "OFFLINE";
 
-<h3>System Health</h3>
+    return (
 
-<div className="health-list">
+        <div className="dashboard-panel">
 
-<div>
+            <h3>System Health</h3>
 
-<Server/>
+            <div className="health-list">
 
-<span>Server</span>
+                <div>
 
-<strong>{status.server?"ONLINE":"OFFLINE"}</strong>
+                    {
 
-</div>
+                        serverState === "STARTING" ||
 
-<div>
+                        serverState === "STOPPING"
 
-<Wifi/>
+                            ? <LoaderCircle className="spin" />
 
-<span>Tunnel</span>
+                            : <Server />
 
-<strong>{status.tunnel?"CONNECTED":"DOWN"}</strong>
+                    }
 
-</div>
+                    <span>Server</span>
 
-<div>
+                    <strong>{serverText}</strong>
 
-<Database/>
+                </div>
 
-<span>Database</span>
+                <div>
 
-<strong>{status.database?"HEALTHY":"ERROR"}</strong>
+                    {
 
-</div>
+                        status.tunnel
 
-<div>
+                            ? <CircleCheck />
 
-<HardDrive/>
+                            : <CircleX />
 
-<span>RAM Usage</span>
+                    }
 
-<strong>{performance.memoryUsed} MB</strong>
+                    <span>Cloudflare Tunnel</span>
 
-</div>
+                    <strong>
 
-</div>
+                        {status.tunnel ? "CONNECTED" : "DOWN"}
 
-</div>
+                    </strong>
 
-);
+                </div>
+
+                <div>
+
+                    {
+
+                        status.database
+
+                            ? <CircleCheck />
+
+                            : <CircleX />
+
+                    }
+
+                    <span>Database</span>
+
+                    <strong>
+
+                        {status.database ? "HEALTHY" : "ERROR"}
+
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <HardDrive />
+
+                    <span>RAM Usage</span>
+
+                    <strong>
+
+                        {performance.memoryUsed} / {performance.memoryTotal} MB
+
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <Clock3 />
+
+                    <span>System Uptime</span>
+
+                    <strong>
+
+                        {performance.uptime} min
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    );
 
 }

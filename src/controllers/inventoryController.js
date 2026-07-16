@@ -1,47 +1,43 @@
-import {
+﻿import {
+
     getInventory,
-    addInventoryItem,
-    updateInventoryItem,
-    deleteInventoryItem,
+
     getInventoryCategories
+
 } from "../services/inventoryService";
 
-export async function loadInventory(setItems, setCategories) {
+export async function loadInventory(
 
-    const items = await getInventory();
-    const categories = await getInventoryCategories();
+    setItems,
+
+    setCategories
+
+){
+
+    const items=await getInventory();
+
+    const categories=await getInventoryCategories();
 
     setItems(items);
+
     setCategories(categories);
 
 }
 
-export async function createInventoryItem(addItem, item) {
+export async function createInventoryItem(){
 
-    const created = await addInventoryItem(item);
-
-    addItem(created);
+    return false;
 
 }
 
-export async function editInventoryItem(updateItem, selectedItem, updates) {
+export async function editInventoryItem(){
 
-    await updateInventoryItem(selectedItem.id, updates);
-
-    updateItem({
-
-        ...selectedItem,
-
-        ...updates
-
-    });
+    return false;
 
 }
 
-export async function removeInventoryItem(removeItem, item) {
+export async function removeInventoryItem(){
 
-    await deleteInventoryItem(item.id);
-
-    removeItem(item.id);
+    return false;
 
 }

@@ -1,65 +1,83 @@
-let users = [
-
-    {
-        id: 1,
-        name: "Admin",
-        role: "Administrator",
-        email: "admin@sparkbar.local",
-        status: "Active"
-    },
-
-    {
-        id: 2,
-        name: "John Smith",
-        role: "Manager",
-        email: "john@sparkbar.local",
-        status: "Active"
-    },
-
-    {
-        id: 3,
-        name: "Sarah Lee",
-        role: "Cashier",
-        email: "sarah@sparkbar.local",
-        status: "Inactive"
-    }
-
-];
+const API = "http://127.0.0.1:3000";
 
 export async function getUsers() {
 
-    return [...users];
+    const response = await fetch(
+
+        `${API}/api/system-users`
+
+    );
+
+    if (!response.ok)
+
+        throw new Error("Unable to load users.");
+
+    return await response.json();
 
 }
 
 export async function createUser(user) {
 
-    const created = {
+    const response = await fetch(
 
-        id: Date.now(),
+        `${API}/api/system-users`,
 
-        ...user
+        {
 
-    };
+            method: "POST",
 
-    users.push(created);
+            headers: {
 
-    return created;
+                "Content-Type": "application/json"
+
+            },
+
+            body: JSON.stringify(user)
+
+        }
+
+    );
+
+    return await response.json();
 
 }
 
 export async function updateUser(id, updates) {
 
-    users = users.map((user) =>
-        user.id === id
-            ? { ...user, ...updates }
-            : user
+    await fetch(
+
+        `${API}/api/system-users/${id}`,
+
+        {
+
+            method: "PUT",
+
+            headers: {
+
+                "Content-Type": "application/json"
+
+            },
+
+            body: JSON.stringify(updates)
+
+        }
+
     );
 
 }
 
 export async function deleteUser(id) {
 
-    users = users.filter((user) => user.id !== id);
+    await fetch(
+
+        `${API}/api/system-users/${id}`,
+
+        {
+
+            method: "DELETE"
+
+        }
+
+    );
 
 }

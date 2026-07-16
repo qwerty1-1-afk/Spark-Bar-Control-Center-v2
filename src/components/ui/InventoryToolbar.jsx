@@ -1,4 +1,4 @@
-export default function InventoryToolbar({
+﻿export default function InventoryToolbar({
     search,
     onSearchChange,
     category,
@@ -44,9 +44,9 @@ export default function InventoryToolbar({
 
             <button
                 className="primary-btn"
-                onClick={onAdd}
+                onClick={()=>window.location.reload()}
             >
-                + Add Item
+                Refresh Inventory
             </button>
 
         </div>
@@ -54,3 +54,4 @@ export default function InventoryToolbar({
     );
 
 }
+

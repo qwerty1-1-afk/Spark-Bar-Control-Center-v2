@@ -1,117 +1,155 @@
 import {
-    Server,
-    Wifi,
-    Database,
-    Shield
+    Play,
+    Square,
+    RotateCw,
+    LoaderCircle
 } from "lucide-react";
 
-const actions=[
+import {
+    useEffect,
+    useState
+} from "react";
 
-    {
+export default function QuickActions() {
 
-        title:"Start Server",
+    const [status, setStatus] = useState({
 
-        icon:Server,
+        running: false,
 
-        color:"#10b981",
+        managed: false,
 
-        action:()=>window.spark.startServer()
+        state: "STOPPED"
 
-    },
+    });
 
-    {
+    async function refresh() {
 
-        title:"Restart Tunnel",
+        try {
 
-        icon:Wifi,
+            const s = await window.spark.getServerStatus();
 
-        color:"#3b82f6",
+            setStatus(s);
 
-        action:()=>window.spark.restartTunnel()
+        } catch (err) {
 
-    },
+            console.error(err);
 
-    {
-
-        title:"Backup Database",
-
-        icon:Database,
-
-        color:"#f59e0b",
-
-        action:()=>window.spark.backupDatabase()
-
-    },
-
-    {
-
-        title:"Security Scan",
-
-        icon:Shield,
-
-        color:"#ef4444",
-
-        action:()=>alert("Coming Soon")
+        }
 
     }
 
-];
+    useEffect(() => {
 
-export default function QuickActions(){
+        refresh();
 
-    return(
+        const timer = setInterval(refresh, 2000);
 
-        <div className="dashboard-panel">
+        return () => clearInterval(timer);
 
-            <h3>
+    }, []);
 
-                Quick Actions
+    async function start() {
 
-            </h3>
+        await window.spark.startServer();
 
-            <div className="quick-grid">
+        refresh();
+
+    }
+
+    async function stop() {
+
+        await window.spark.stopServer();
+
+        refresh();
+
+    }
+
+    async function restart() {
+
+        await window.spark.restartServer();
+
+        refresh();
+
+    }
+
+    const starting = status.state === "STARTING";
+    const stopping = status.state === "STOPPING";
+
+    return (
+
+        <div className="quick-grid">
+
+            <button
+                className="quick-action"
+                onClick={start}
+                disabled={status.running || starting}
+            >
 
                 {
 
-                    actions.map(item=>{
+                    starting
 
-                        const Icon=item.icon;
+                        ? <LoaderCircle size={30} className="spin" />
 
-                        return(
-
-                            <button
-
-                                key={item.title}
-
-                                className="quick-action"
-
-                                onClick={item.action}
-
-                            >
-
-                                <Icon
-
-                                    size={34}
-
-                                    color={item.color}
-
-                                />
-
-                                <span>
-
-                                    {item.title}
-
-                                </span>
-
-                            </button>
-
-                        );
-
-                    })
+                        : <Play size={30} />
 
                 }
 
-            </div>
+                <span>
+
+                    {
+
+                        starting
+
+                            ? "Starting..."
+
+                            : "Start Server"
+
+                    }
+
+                </span>
+
+            </button>
+
+            <button
+                className="quick-action"
+                onClick={stop}
+                disabled={!status.running || stopping}
+            >
+
+                <Square size={30} />
+
+                <span>
+
+                    {
+
+                        stopping
+
+                            ? "Stopping..."
+
+                            : "Stop Server"
+
+                    }
+
+                </span>
+
+            </button>
+
+            <button
+                className="quick-action"
+                onClick={restart}
+                disabled={!status.running || starting || stopping}
+            >
+
+                <RotateCw size={30} />
+
+                <span>
+
+                    Restart Server
+
+                </span>
+
+            </button>
 
         </div>
 

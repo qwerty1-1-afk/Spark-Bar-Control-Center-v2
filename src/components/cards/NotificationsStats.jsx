@@ -3,11 +3,11 @@ export default function NotificationsStats({ notifications }) {
     const total = notifications.length;
 
     const warnings = notifications.filter(
-        item => item.type === "Warning"
+        (item) => item.type === "Warning"
     ).length;
 
     const security = notifications.filter(
-        item => item.type === "Security"
+        (item) => item.type === "Security"
     ).length;
 
     return (
@@ -42,4 +42,4 @@ export default function NotificationsStats({ notifications }) {
 
     );
 
-}s
+}

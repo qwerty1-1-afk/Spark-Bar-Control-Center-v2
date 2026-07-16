@@ -1,9 +1,10 @@
 const { app } = require("electron");
+
 const BootService = require("./services/BootService");
 
-app.whenReady().then(() => {
+app.whenReady().then(async () => {
 
-    BootService.boot();
+    await BootService.boot();
 
 });
 

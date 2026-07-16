@@ -1,4 +1,4 @@
-export default function InventoryStats({ items }) {
+﻿export default function InventoryStats({ items }) {
 
     const total = items.length;
 
@@ -12,7 +12,7 @@ export default function InventoryStats({ items }) {
 
             <div className="status-card">
 
-                <span>Total Items</span>
+                <span>Products</span>
 
                 <h2>{total}</h2>
 
@@ -20,7 +20,7 @@ export default function InventoryStats({ items }) {
 
             <div className="status-card">
 
-                <span>Low Stock</span>
+                <span>Low Inventory</span>
 
                 <h2>{low}</h2>
 
@@ -28,7 +28,7 @@ export default function InventoryStats({ items }) {
 
             <div className="status-card">
 
-                <span>Out of Stock</span>
+                <span>Out Of Stock</span>
 
                 <h2>{out}</h2>
 
@@ -39,3 +39,4 @@ export default function InventoryStats({ items }) {
     );
 
 }
+

@@ -1,14 +1,35 @@
-const {ipcMain}=require("electron");
-const TunnelService=require("../services/TunnelService");
+const { ipcMain } = require("electron");
+
+const Tunnel = require("../services/CloudflareService");
 
 ipcMain.handle(
 
-"tunnel:restart",
+    "tunnel:start",
 
-async()=>{
+    () => Tunnel.startTunnel()
 
-return await TunnelService.restartTunnel();
+);
 
-}
+ipcMain.handle(
+
+    "tunnel:stop",
+
+    () => Tunnel.stopTunnel()
+
+);
+
+ipcMain.handle(
+
+    "tunnel:restart",
+
+    () => Tunnel.restartTunnel()
+
+);
+
+ipcMain.handle(
+
+    "tunnel:status",
+
+    () => Tunnel.getStatus()
 
 );

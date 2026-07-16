@@ -1,41 +1,80 @@
-import{Users}from"lucide-react";
+import {
+    Users,
+    Cpu,
+    MemoryStick,
+    Clock3
+} from "lucide-react";
 
-export default function PerformancePanel({status,performance}){
+export default function PerformancePanel({ status, performance }) {
 
-return(
+    const ramPercent = performance.memoryTotal
+        ? Math.round(
+              (performance.memoryUsed / performance.memoryTotal) * 100
+          )
+        : 0;
 
-<div className="dashboard-panel">
+    return (
 
-<h3>Performance</h3>
+        <div className="dashboard-panel">
 
-<div className="user-box">
+            <h3>Performance</h3>
 
-<Users size={60}/>
+            <div className="user-box">
 
-<h1>{status.users}</h1>
+                <Users size={60} />
 
-<p>Active Users</p>
+                <h1>{status.users}</h1>
 
-<br/>
+                <p>Active Users</p>
 
-<p>CPU : {performance.cpu}</p>
+                <br />
 
-<p>
+                <p>
 
-RAM : {performance.memoryUsed} / {performance.memoryTotal} MB
+                    <Cpu size={16} />
 
-</p>
+                    {" "}
 
-<p>
+                    CPU Load : {performance.cpu}
 
-Uptime : {performance.uptime} min
+                </p>
 
-</p>
+                <p>
 
-</div>
+                    <MemoryStick size={16} />
 
-</div>
+                    {" "}
 
-);
+                    RAM : {performance.memoryUsed} / {performance.memoryTotal} MB
+
+                </p>
+
+                <p>
+
+                    RAM Usage : {ramPercent}%
+
+                </p>
+
+                <p>
+
+                    Free RAM : {performance.memoryFree} MB
+
+                </p>
+
+                <p>
+
+                    <Clock3 size={16} />
+
+                    {" "}
+
+                    Uptime : {performance.uptime} min
+
+                </p>
+
+            </div>
+
+        </div>
+
+    );
 
 }

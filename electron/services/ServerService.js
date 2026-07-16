@@ -1,17 +1,52 @@
 const { spawn } = require("child_process");
-const path = require("path");
+
 const Config = require("./Config");
 const ProcessManager = require("./ProcessManager");
 
 let serverProcess = null;
+let state = "STOPPED";
 
-async function startServer() {
+async function isRunning() {
 
-    const running = await ProcessManager.isPortOpen(
+    return await ProcessManager.isPortOpen(
         Config.serverPort
     );
 
-    if (running) {
+}
+
+async function getStatus() {
+
+    return {
+
+        running: await isRunning(),
+
+        managed: serverProcess !== null,
+
+        pid: serverProcess?.pid ?? null,
+
+        state
+
+    };
+
+}
+
+async function startServer() {
+
+    if (state === "STARTING") {
+
+        return {
+
+            success: false,
+
+            message: "Server already starting."
+
+        };
+
+    }
+
+    if (await ProcessManager.waitForHealthyServer(1000)) {
+
+        state = "RUNNING";
 
         return {
 
@@ -19,11 +54,13 @@ async function startServer() {
 
             alreadyRunning: true,
 
-            message: "Spark Bar server already running."
+            managed: false
 
         };
 
     }
+
+    state = "STARTING";
 
     serverProcess = spawn(
 
@@ -49,49 +86,55 @@ async function startServer() {
 
     );
 
+    console.log(
+        "Spark Bar System started. PID:",
+        serverProcess.pid
+    );
+
     serverProcess.stdout.on(
-
         "data",
-
-        data => console.log(data.toString())
-
+        data => console.log("[Spark]", data.toString())
     );
 
     serverProcess.stderr.on(
-
         "data",
-
-        data => console.log(data.toString())
-
+        data => console.error("[Spark]", data.toString())
     );
 
-    serverProcess.on(
-
-        "exit",
-
-        code => {
-
-            console.log(
-
-                "Spark Server exited:",
-
-                code
-
-            );
-
-            serverProcess = null;
-
-        }
-
+    const healthy = await ProcessManager.waitForHealthyServer(
+        Config.healthTimeout
     );
+
+    if (!healthy) {
+
+        state = "STOPPED";
+
+        throw new Error(
+            "Spark Bar System failed health check."
+        );
+
+    }
+
+    state = "RUNNING";
+
+    serverProcess.once("exit", code => {
+
+        console.log(
+            "Spark Bar System exited:",
+            code
+        );
+
+        serverProcess = null;
+
+        state = "STOPPED";
+
+    });
 
     return {
 
         success: true,
 
-        alreadyRunning: false,
-
-        message: "Spark Bar server starting..."
+        managed: true
 
     };
 
@@ -105,23 +148,35 @@ async function stopServer() {
 
             success: false,
 
-            message: "No server started by Control Center."
+            message: "Server is not managed."
 
         };
 
     }
 
-    serverProcess.kill();
+    state = "STOPPING";
 
-    serverProcess = null;
+    serverProcess.kill("SIGTERM");
 
     return {
 
-        success: true,
-
-        message: "Spark Bar server stopped."
+        success: true
 
     };
+
+}
+
+async function restartServer() {
+
+    if (serverProcess) {
+
+        await stopServer();
+
+        await new Promise(resolve => setTimeout(resolve, 2000));
+
+    }
+
+    return startServer();
 
 }
 
@@ -129,6 +184,10 @@ module.exports = {
 
     startServer,
 
-    stopServer
+    stopServer,
+
+    restartServer,
+
+    getStatus
 
 };

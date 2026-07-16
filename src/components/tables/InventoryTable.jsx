@@ -1,4 +1,4 @@
-import { Pencil, Trash2 } from "lucide-react";
+﻿import { Pencil, Trash2 } from "lucide-react";
 
 function getStatus(stock) {
 
@@ -33,7 +33,7 @@ export default function InventoryTable({
                     <th>Stock</th>
                     <th>Unit</th>
                     <th>Status</th>
-                    <th>Actions</th>
+                    
 
                 </tr>
 
@@ -69,27 +69,7 @@ export default function InventoryTable({
 
                                 </td>
 
-                                <td className="inventory-actions">
-
-                                    <button
-                                        className="table-action edit-action"
-                                        onClick={() => onEdit(item)}
-                                    >
-
-                                        <Pencil size={16} />
-
-                                    </button>
-
-                                    <button
-                                        className="table-action delete-action"
-                                        onClick={() => onDelete(item)}
-                                    >
-
-                                        <Trash2 size={16} />
-
-                                    </button>
-
-                                </td>
+                                
 
                             </tr>
 
@@ -106,3 +86,4 @@ export default function InventoryTable({
     );
 
 }
+

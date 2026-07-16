@@ -1,156 +1,127 @@
-import {
-    Server,
-    Database,
-    Wifi,
-    Users,
-    ArrowUpRight,
-    HardDrive,
-    Shield,
-    Activity
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { useEffect, useState } from "react";
 
-import {
-    useEffect,
-    useState
-} from "react";
+import DashboardCards from "../components/dashboard/DashboardCards";
+import QuickActions from "../components/dashboard/QuickActions";
+import SystemHealth from "../components/dashboard/SystemHealth";
+import LiveActivity from "../components/dashboard/LiveActivity";
+import PerformancePanel from "../components/dashboard/PerformancePanel";
 
-import StatusCard from "../components/cards/StatusCard";
+export default function Dashboard() {
 
-const recentActivity = [
+    const [status, setStatus] = useState({
 
-    "Control Center Started",
+        server: false,
 
-    "Waiting for Spark Server...",
+        tunnel: false,
 
-    "Monitoring Cloudflare...",
+        database: false,
 
-    "Monitoring Database..."
+        users: 0,
 
-];
-
-export default function Dashboard(){
-
-    const [status,setStatus]=useState({
-
-        server:false,
-
-        tunnel:false,
-
-        database:false,
-
-        users:0
+        state: "STOPPED"
 
     });
 
-    const [performance,setPerformance]=useState({
+    const [performance, setPerformance] = useState({
 
-        cpu:0,
+        cpu: 0,
 
-        memoryUsed:0,
+        memoryUsed: 0,
 
-        memoryTotal:0,
+        memoryTotal: 0,
 
-        uptime:0
+        memoryFree: 0,
+
+        uptime: 0
 
     });
 
-    async function refresh(){
+    const [activity, setActivity] = useState([]);
 
-        try{
+    async function refresh() {
 
-            const s=await window.spark.getStatus();
+        try {
 
-            setStatus(s);
+            const system = await window.spark.getStatus();
 
-        }catch(err){
+            setStatus(system);
 
-            console.log(err);
+        } catch (err) {
+
+            console.error(err);
 
         }
 
-        try{
+        try {
 
-            const p=await window.spark.getPerformance();
+            const result = await window.spark.getDashboard();
 
-            setPerformance(p);
+            if (!result.success) {
 
-        }catch(err){
+                throw new Error(result.error || "Dashboard unavailable");
 
-            console.log(err);
+            }
+
+            const dashboard = result.dashboard;
+
+            setStatus(previous => ({
+
+                ...previous,
+
+                database: dashboard.database.connected,
+
+                users: dashboard.employees.active
+
+            }));
+
+            setPerformance({
+
+                cpu: dashboard.machine.cpu,
+
+                memoryUsed: dashboard.machine.memoryUsed,
+
+                memoryTotal: dashboard.machine.memoryTotal,
+
+                memoryFree: dashboard.machine.memoryFree,
+
+                uptime: dashboard.server.uptime
+
+            });
+
+            setActivity([
+
+                {
+
+                    type: "success",
+
+                    message: "Dashboard synchronized successfully.",
+
+                    time: new Date().toLocaleTimeString()
+
+                }
+
+            ]);
+
+        } catch (err) {
+
+            console.error(err);
 
         }
 
     }
 
-    useEffect(()=>{
+    useEffect(() => {
 
         refresh();
 
-        const timer=setInterval(
+        const timer = setInterval(refresh, 3000);
 
-            refresh,
+        return () => clearInterval(timer);
 
-            5000
+    }, []);
 
-        );
-
-        return()=>clearInterval(timer);
-
-    },[]);
-
-    const quickActions=[
-
-        {
-
-            icon:Server,
-
-            title:"Start Server",
-
-            action:()=>window.spark.startServer(),
-
-            color:"#10b981"
-
-        },
-
-        {
-
-            icon:Wifi,
-
-            title:"Restart Tunnel",
-
-            action:()=>window.spark.restartTunnel(),
-
-            color:"#3b82f6"
-
-        },
-
-        {
-
-            icon:Database,
-
-            title:"Backup Database",
-
-            action:()=>window.spark.backupDatabase(),
-
-            color:"#f59e0b"
-
-        },
-
-        {
-
-            icon:Shield,
-
-            title:"Security Scan",
-
-            action:()=>alert("Coming Soon"),
-
-            color:"#ef4444"
-
-        }
-
-    ];
-
-    return(
+    return (
 
         <>
 
@@ -158,17 +129,9 @@ export default function Dashboard(){
 
                 <div>
 
-                    <h2>
+                    <h2>Dashboard</h2>
 
-                        Dashboard
-
-                    </h2>
-
-                    <p>
-
-                        Spark Bar Professional Control Center
-
-                    </p>
+                    <p>Spark Bar Professional Control Center</p>
 
                 </div>
 
@@ -176,11 +139,11 @@ export default function Dashboard(){
 
                     className="primary-btn"
 
-                    onClick={()=>window.spark.openSystem()}
+                    onClick={() => window.spark.openSystem()}
 
                 >
 
-                    <ArrowUpRight size={18}/>
+                    <ArrowUpRight size={18} />
 
                     Open System
 
@@ -188,99 +151,23 @@ export default function Dashboard(){
 
             </div>
 
-            <div className="cards-grid">
+            <DashboardCards status={status} />
 
-                <StatusCard
+            <div className="dashboard-grid">
 
-                    title="Server"
+                <div className="dashboard-panel">
 
-                    value={
+                    <h3>Server Control</h3>
 
-                        status.server
+                    <QuickActions />
 
-                        ?"ONLINE"
+                </div>
 
-                        :"OFFLINE"
+                <SystemHealth
 
-                    }
+                    status={status}
 
-                    status={
-
-                        status.server
-
-                        ?"online"
-
-                        :"offline"
-
-                    }
-
-                    icon={<Server size={18}/>}
-
-                />                <StatusCard
-
-                    title="Cloudflare"
-
-                    value={
-
-                        status.tunnel
-
-                        ?"CONNECTED"
-
-                        :"OFFLINE"
-
-                    }
-
-                    status={
-
-                        status.tunnel
-
-                        ?"online"
-
-                        :"offline"
-
-                    }
-
-                    icon={<Wifi size={18}/>}
-
-                />
-
-                <StatusCard
-
-                    title="Database"
-
-                    value={
-
-                        status.database
-
-                        ?"HEALTHY"
-
-                        :"ERROR"
-
-                    }
-
-                    status={
-
-                        status.database
-
-                        ?"online"
-
-                        :"offline"
-
-                    }
-
-                    icon={<Database size={18}/>}
-
-                />
-
-                <StatusCard
-
-                    title="Employees"
-
-                    value={status.users}
-
-                    status="online"
-
-                    icon={<Users size={18}/>}
+                    performance={performance}
 
                 />
 
@@ -288,283 +175,15 @@ export default function Dashboard(){
 
             <div className="dashboard-grid">
 
-                <div className="dashboard-panel">
+                <LiveActivity items={activity} />
 
-                    <h3>
+                <PerformancePanel
 
-                        Quick Actions
+                    status={status}
 
-                    </h3>
+                    performance={performance}
 
-                    <div className="quick-grid">
-
-                        {
-
-                            quickActions.map(item=>{
-
-                                const Icon=item.icon;
-
-                                return(
-
-                                    <button
-
-                                        key={item.title}
-
-                                        className="quick-action"
-
-                                        onClick={item.action}
-
-                                    >
-
-                                        <Icon
-
-                                            size={34}
-
-                                            color={item.color}
-
-                                        />
-
-                                        <span>
-
-                                            {item.title}
-
-                                        </span>
-
-                                    </button>
-
-                                );
-
-                            })
-
-                        }
-
-                    </div>
-
-                </div>
-
-                <div className="dashboard-panel">
-
-                    <h3>
-
-                        System Health
-
-                    </h3>
-
-                    <div className="health-list">
-
-                        <div>
-
-                            <Server/>
-
-                            <span>
-
-                                Server
-
-                            </span>
-
-                            <strong>
-
-                                {
-
-                                    status.server
-
-                                    ?"ONLINE"
-
-                                    :"OFFLINE"
-
-                                }
-
-                            </strong>
-
-                        </div>
-
-                        <div>
-
-                            <Wifi/>
-
-                            <span>
-
-                                Tunnel
-
-                            </span>
-
-                            <strong>
-
-                                {
-
-                                    status.tunnel
-
-                                    ?"CONNECTED"
-
-                                    :"DOWN"
-
-                                }
-
-                            </strong>
-
-                        </div>
-
-                        <div>
-
-                            <Database/>
-
-                            <span>
-
-                                Database
-
-                            </span>
-
-                            <strong>
-
-                                {
-
-                                    status.database
-
-                                    ?"HEALTHY"
-
-                                    :"ERROR"
-
-                                }
-
-                            </strong>
-
-                        </div>
-
-                        <div>
-
-                            <HardDrive/>
-
-                            <span>
-
-                                RAM Usage
-
-                            </span>
-
-                            <strong>
-
-                                {
-
-                                    performance.memoryUsed
-
-                                } MB
-
-                            </strong>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>            <div className="dashboard-grid">
-
-                <div className="dashboard-panel large-panel">
-
-                    <h3>
-
-                        Live Activity
-
-                    </h3>
-
-                    <div className="activity-list">
-
-                        {
-
-                            recentActivity.map(
-
-                                (item,index)=>(
-
-                                    <div
-
-                                        key={index}
-
-                                        className="activity-row"
-
-                                    >
-
-                                        <Activity size={18}/>
-
-                                        <span>
-
-                                            {item}
-
-                                        </span>
-
-                                    </div>
-
-                                )
-
-                            )
-
-                        }
-
-                    </div>
-
-                </div>
-
-                <div className="dashboard-panel">
-
-                    <h3>
-
-                        Performance
-
-                    </h3>
-
-                    <div className="user-box">
-
-                        <Users size={60}/>
-
-                        <h1>
-
-                            {status.users}
-
-                        </h1>
-
-                        <p>
-
-                            Active Users
-
-                        </p>
-
-                        <br/>
-
-                        <p>
-
-                            CPU : {
-
-                                performance.cpu
-
-                            }
-
-                        </p>
-
-                        <p>
-
-                            RAM : {
-
-                                performance.memoryUsed
-
-                            } / {
-
-                                performance.memoryTotal
-
-                            } MB
-
-                        </p>
-
-                        <p>
-
-                            Uptime : {
-
-                                performance.uptime
-
-                            } min
-
-                        </p>
-
-                    </div>
-
-                </div>
+                />
 
             </div>
 
