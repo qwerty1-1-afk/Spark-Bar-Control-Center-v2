@@ -1,83 +1,29 @@
-const API = "http://127.0.0.1:3000";
+﻿export async function getUsers(){
 
-export async function getUsers() {
+    const response=await window.spark.getUsers();
 
-    const response = await fetch(
+    return response.users ??
 
-        `${API}/api/system-users`
+           response.data ??
 
-    );
-
-    if (!response.ok)
-
-        throw new Error("Unable to load users.");
-
-    return await response.json();
+           [];
 
 }
 
-export async function createUser(user) {
+export async function createUser(){
 
-    const response = await fetch(
-
-        `${API}/api/system-users`,
-
-        {
-
-            method: "POST",
-
-            headers: {
-
-                "Content-Type": "application/json"
-
-            },
-
-            body: JSON.stringify(user)
-
-        }
-
-    );
-
-    return await response.json();
+    return false;
 
 }
 
-export async function updateUser(id, updates) {
+export async function updateUser(){
 
-    await fetch(
-
-        `${API}/api/system-users/${id}`,
-
-        {
-
-            method: "PUT",
-
-            headers: {
-
-                "Content-Type": "application/json"
-
-            },
-
-            body: JSON.stringify(updates)
-
-        }
-
-    );
+    return false;
 
 }
 
-export async function deleteUser(id) {
+export async function deleteUser(){
 
-    await fetch(
-
-        `${API}/api/system-users/${id}`,
-
-        {
-
-            method: "DELETE"
-
-        }
-
-    );
+    return false;
 
 }

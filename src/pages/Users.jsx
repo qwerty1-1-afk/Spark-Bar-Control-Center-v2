@@ -1,23 +1,36 @@
-import { useEffect } from "react";
+﻿import { useEffect } from "react";
 
 import UserStats from "../components/cards/UserStats";
 import UserTable from "../components/tables/UserTable";
 
-import { useUsersStore } from "../store/usersStore";
 import { loadUsers } from "../controllers/usersController";
+import { useUsersStore } from "../store/usersStore";
 
-export default function Users() {
+export default function Users(){
 
-    const users = useUsersStore(state => state.users);
-    const setUsers = useUsersStore(state => state.setUsers);
+    const users=useUsersStore(
 
-    useEffect(() => {
+        state=>state.users
 
-        loadUsers(setUsers);
+    );
 
-    }, [setUsers]);
+    const setUsers=useUsersStore(
 
-    return (
+        state=>state.setUsers
+
+    );
+
+    useEffect(()=>{
+
+        loadUsers(
+
+            setUsers
+
+        );
+
+    },[setUsers]);
+
+    return(
 
         <>
 
@@ -25,23 +38,23 @@ export default function Users() {
 
                 <h2>
 
-                    Users & Roles
+                    Users Monitor
 
                 </h2>
 
                 <p>
 
-                    Manage staff accounts and access roles.
+                    Live users from Spark Bar System
 
                 </p>
 
             </div>
 
-            <UserStats users={users} />
+            <UserStats users={users}/>
 
             <div className="dashboard-panel">
 
-                <UserTable users={users} />
+                <UserTable users={users}/>
 
             </div>
 

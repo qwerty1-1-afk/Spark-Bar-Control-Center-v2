@@ -1,27 +1,39 @@
-import { create } from "zustand";
+﻿import { create } from "zustand";
 
-export const useUsersStore = create((set) => ({
+export const useUsersStore=create(set=>({
 
-    users: [],
+    users:[],
 
-    setUsers: (users) =>
-        set({ users }),
+    loading:false,
 
-    addUser: (user) =>
-        set((state) => ({
-            users: [...state.users, user]
-        })),
+    lastUpdated:null,
 
-    updateUser: (user) =>
-        set((state) => ({
-            users: state.users.map((u) =>
-                u.id === user.id ? user : u
-            )
-        })),
+    setUsers:users=>
 
-    removeUser: (id) =>
-        set((state) => ({
-            users: state.users.filter((u) => u.id !== id)
-        }))
+        set({
+
+            users,
+
+            lastUpdated:new Date()
+
+        }),
+
+    refresh:users=>
+
+        set({
+
+            users,
+
+            lastUpdated:new Date()
+
+        }),
+
+    setLoading:loading=>
+
+        set({
+
+            loading
+
+        })
 
 }));

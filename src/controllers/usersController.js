@@ -1,49 +1,31 @@
-import {
+﻿import {
 
-    getUsers,
-
-    createUser,
-
-    updateUser,
-
-    deleteUser
+    getUsers
 
 } from "../services/usersService";
 
-export async function loadUsers(setUsers) {
+export async function loadUsers(setUsers){
 
-    const users = await getUsers();
+    const users=await getUsers();
 
     setUsers(users);
 
 }
 
-export async function createNewUser(addUser, user) {
+export async function createNewUser(){
 
-    const created = await createUser(user);
-
-    addUser(created);
+    return false;
 
 }
 
-export async function editExistingUser(updateStoreUser, user, updates) {
+export async function editExistingUser(){
 
-    await updateUser(user.id, updates);
-
-    updateStoreUser({
-
-        ...user,
-
-        ...updates
-
-    });
+    return false;
 
 }
 
-export async function removeExistingUser(removeUser, user) {
+export async function removeExistingUser(){
 
-    await deleteUser(user.id);
-
-    removeUser(user.id);
+    return false;
 
 }

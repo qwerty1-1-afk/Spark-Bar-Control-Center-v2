@@ -11,6 +11,7 @@ require("./ipc/machine");
 require("./ipc/performance");
 require("./ipc/dashboard");
 require("./ipc/products");
+require("./ipc/users");
 
 let win;
 
@@ -94,3 +95,4 @@ app.on("window-all-closed", () => {
     }
 
 });
+
